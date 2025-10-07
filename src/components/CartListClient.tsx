@@ -46,8 +46,21 @@ export default function CartListClient({ carts, mode }: Props) {
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search cart id or product title..."
         />
+
+        <select
+          className="border rounded px-2 py-1"
+          value={sortField}
+          onChange={(e) =>
+            setSortField(e.target.value as 'total' | 'discountedTotal' | 'totalProducts')
+          }
+        >
+          <option value="total">total</option>
+          <option value="discountedTotal">discountedTotal</option>
+          <option value="totalProducts">totalProducts</option>
+        </select>
+
         <Button onClick={() => setSortDir(sortDir === 'asc' ? 'desc' : 'asc')}>
-          Sort {sortDir.toUpperCase()}
+          {sortDir.toUpperCase()}
         </Button>
       </div>
 
